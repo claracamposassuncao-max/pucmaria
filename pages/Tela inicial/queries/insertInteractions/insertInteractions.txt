@@ -1,0 +1,7 @@
+INSERT INTO historico_interacoes (lead_id, notas, data_interacao, vendedor_responsavel)
+VALUES (
+  {{Table.selectedRow.id}},
+  {{Input1.text}},
+  NOW(),
+  'Vendedor Maria'
+);

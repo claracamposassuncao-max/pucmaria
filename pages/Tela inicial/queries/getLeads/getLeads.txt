@@ -1,0 +1,19 @@
+SELECT 
+  id,
+  nome,
+  empresa,
+  email,
+  telefone,
+  origem_lead,
+  COALESCE(status, 'N/A') AS status,
+  valor_estimado,
+  data_criacao
+FROM leads
+WHERE (nome ILIKE '%' || {{InputSearch.text}} || '%'
+    OR empresa ILIKE '%' || {{InputSearch.text}} || '%')
+AND (
+    {{Select1.selectedOptionValue}} = '' 
+    OR COALESCE(status, 'N/A') = {{Select1.selectedOptionValue}}
+)
+LIMIT {{Table.pageSize}}
+OFFSET {{(Table.pageNo - 1) * Table.pageSize}};
